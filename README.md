@@ -85,31 +85,15 @@ The test suite verifies CSV/Excel import, worksheet selection, auto column detec
 
 ---
 
-## Packaging & Creating the Windows Installer
+## Packaging the Windows Executable
 
-### 1. Build Standalone Windows Executable (PyInstaller)
+### Build Standalone Windows Executable (PyInstaller)
 
 ```powershell
 .\.venv\Scripts\pyinstaller.exe --clean --noconfirm MiniSort.spec
 ```
 
 This creates a standalone application bundle in `dist\MiniSort\MiniSort.exe` containing Python, all dependencies, icons, theme files and drag-and-drop runtime libraries.
-
-### 2. Build Windows Installer (`MiniSort_Setup.exe`) with Inno Setup
-
-1. Install [Inno Setup 6](https://jrsoftware.org/isinfo.php).
-2. Compile `installer\MiniSort_Setup.iss`:
-
-```powershell
-"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\MiniSort_Setup.iss
-```
-
-The installer executable is generated at:
-```
-installer\Output\MiniSort_Setup.exe
-```
-
-It supports custom install directory selection, Start Menu shortcut, optional Desktop shortcut, application icon and standard Windows uninstallation.
 
 ---
 
@@ -150,9 +134,7 @@ MiniSort/
 ├── utils/                      # Constants, logging, settings, validation, helpers
 ├── assets/                     # Monochrome Lucide-style icons, theme_bw.json, minisort.ico
 ├── sample_data/                # Ready-to-use CSV and Excel sample spreadsheets
-├── tests/                      # Comprehensive automated pytest suite
-└── installer/
-    └── MiniSort_Setup.iss      # Inno Setup Windows installer script
+└── tests/                      # Comprehensive automated pytest suite
 ```
 
 ---
